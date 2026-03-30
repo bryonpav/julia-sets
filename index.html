@@ -144,6 +144,7 @@
       position:absolute;
       top:10px;
       left:10px;
+      display:inline-block;
       color:#000000;
       font-family:"Comic Sans MS", "Comic Sans", cursive;
       font-size:32px;
@@ -152,7 +153,16 @@
       line-height:1;
       z-index:6;
       transition:transform 140ms ease;
-      transform-origin:top left;
+      transform-origin:center center;
+      text-shadow:
+        -1px -1px 0 #ffffff,
+         1px -1px 0 #ffffff,
+        -1px  1px 0 #ffffff,
+         1px  1px 0 #ffffff,
+         0px -1px 0 #ffffff,
+         0px  1px 0 #ffffff,
+        -1px  0px 0 #ffffff,
+         1px  0px 0 #ffffff;
     }
     .brand-link:hover{
       transform:scale(1.06);
