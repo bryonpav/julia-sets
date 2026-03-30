@@ -32,7 +32,7 @@
     }
     .label{
       position:absolute;
-      top:10px;
+      bottom:10px;
       left:10px;
       padding:6px 10px;
       border-radius:999px;
@@ -68,7 +68,7 @@
     .cbox{
       position:absolute;
       right:10px;
-      top:10px;
+      bottom:10px;
       display:flex;
       align-items:center;
       gap:8px;
@@ -110,7 +110,7 @@
     }
     .rendering{
       position:absolute;
-      bottom:10px;
+      bottom:48px;
       left:10px;
       padding:6px 10px;
       border-radius:10px;
@@ -124,7 +124,7 @@
     }
     .hint{
       position:absolute;
-      bottom:10px;
+      top:10px;
       right:10px;
       padding:6px 10px;
       border-radius:10px;
@@ -134,32 +134,50 @@
       pointer-events:none;
       user-select:none;
       opacity:0.8;
-      max-width: 45vw;
-      white-space: nowrap;
+      max-width: min(45vw, 420px);
+      white-space: normal;
       overflow:hidden;
       text-overflow: ellipsis;
+    }
+
+    .brand-link{
+      position:absolute;
+      top:10px;
+      left:10px;
+      color:#000000;
+      font-family:"Comic Sans MS", "Comic Sans", cursive;
+      font-size:32px;
+      font-weight:700;
+      text-decoration:none;
+      line-height:1;
+      z-index:6;
+      transition:transform 140ms ease;
+      transform-origin:top left;
+    }
+    .brand-link:hover{
+      transform:scale(1.06);
     }
   </style>
 </head>
 <body>
   <div class="pane" id="juliaPane">
+    <a class="brand-link" href="https://bryonpav.github.io/home/">bryonpav</a>
     <div class="label">Julia Sets</div>
     <canvas id="julia"></canvas>
 
+    <div class="rendering" id="juliaRendering">Rendering…</div>
+  </div>
+
+  <div class="pane" id="mandelbrotPane">
+    <div class="label">Mandelbrot set</div>
+    <canvas id="mandelbrot"></canvas>
+    <div class="hint">Click a point on the mandelbrot set below or type c below</div>
     <div class="cbox">
       <span class="tag">c</span>
       <input id="cInput" spellcheck="false" autocomplete="off" inputmode="text"
              aria-label="Julia parameter c"
              title="Type a complex number (examples: -0.8+0.156i   -0.4-0.6i   0.285,0.01   0.3   0.7i). Press Enter to apply." />
     </div>
-
-    <div class="rendering" id="juliaRendering">Rendering…</div>
-    <div class="hint">Julia Sets: click a point on the Mandelbrot set (right) or type c above</div>
-  </div>
-
-  <div class="pane" id="mandelbrotPane">
-    <div class="label">Mandelbrot set</div>
-    <canvas id="mandelbrot"></canvas>
     <div class="overlay"><div class="crosshair" id="pick"></div></div>
   </div>
 
